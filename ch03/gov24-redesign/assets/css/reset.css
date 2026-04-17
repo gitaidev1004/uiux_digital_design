@@ -1,0 +1,158 @@
+/**
+ * reset.css
+ * CSS 초기화 및 기반 설정
+ *
+ * Chapter 3, 섹션 3.5.1 참고
+ * 모든 프로젝트의 첫 번째 CSS 파일로 반드시 포함하세요.
+ */
+
+/* ─────────────────────────────────────────
+   Box-sizing 전역 설정
+   border-box: padding+border를 width에 포함
+   ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────
+   HTML & Body 기본 설정
+   ───────────────────────────────────────── */
+html {
+  font-size: 16px;             /* 1rem = 16px 기준 */
+  scroll-behavior: smooth;     /* 스크롤 애니메이션 */
+  -webkit-text-size-adjust: 100%;  /* iOS 텍스트 자동 크기 조절 방지 */
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--text-base);
+  font-weight: var(--font-regular);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;   /* macOS 폰트 렌더링 개선 */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────
+   리스트 초기화
+   ───────────────────────────────────────── */
+ul, ol {
+  list-style: none;
+}
+
+/* ─────────────────────────────────────────
+   링크 초기화
+   ───────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────
+   이미지 초기화
+   ───────────────────────────────────────── */
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ─────────────────────────────────────────
+   폼 요소 초기화
+   ───────────────────────────────────────── */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ─────────────────────────────────────────
+   테이블 초기화
+   ───────────────────────────────────────── */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* ─────────────────────────────────────────
+   제목 초기화 (크기만, 폰트는 토큰으로)
+   ───────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* ─────────────────────────────────────────
+   스크린 리더 전용 (시각적으로 숨김)
+   aria-label 없는 버튼, 링크 등에 활용
+   ───────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─────────────────────────────────────────
+   포커스 스타일 (키보드 접근성)
+   ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────
+   컨테이너 (페이지 최대 폭 + 중앙 정렬)
+   ───────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--page-margin-mobile);
+  padding-right: var(--page-margin-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--page-margin-tablet);
+    padding-right: var(--page-margin-tablet);
+  }
+}
+
+@media (min-width: 1025px) {
+  .container {
+    padding-left: var(--page-margin-desktop);
+    padding-right: var(--page-margin-desktop);
+  }
+}

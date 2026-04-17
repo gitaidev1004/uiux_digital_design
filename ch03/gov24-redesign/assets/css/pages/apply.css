@@ -1,0 +1,104 @@
+/**
+ * apply.css
+ * 민원 신청 폼 페이지 (apply.html) 전용 스타일
+ *
+ * Chapter 3, 섹션 3.6.4 화면 3 참고
+ */
+
+/* ─────────────────────────────────────────
+   페이지 컨테이너
+   ───────────────────────────────────────── */
+.apply-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--page-margin-desktop);
+}
+
+.apply-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text);
+  margin-bottom: var(--space-8);
+}
+
+/* ─────────────────────────────────────────
+   신청 섹션 (fieldset)
+   ───────────────────────────────────────── */
+.apply-section {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.apply-section__title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-primary);
+  padding: 0 var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+/* ─────────────────────────────────────────
+   주민등록번호 필드
+   ───────────────────────────────────────── */
+.rn-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rn-field .form-field__input {
+  flex: 1;
+}
+
+.rn-field__back {
+  flex: 1.2 !important;
+  letter-spacing: 4px;
+}
+
+.rn-field__dash {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   동의 항목 링크
+   ───────────────────────────────────────── */
+.agree-detail-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  font-size: var(--text-sm);
+  margin-left: var(--space-1);
+}
+
+/* ─────────────────────────────────────────
+   GNB 로그인 사용자명
+   ───────────────────────────────────────── */
+.gnb__user {
+  font-size: var(--text-base2);
+  color: var(--color-text);
+  font-weight: var(--font-medium);
+}
+
+/* ─────────────────────────────────────────
+   Responsive
+   ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .apply-container {
+    padding: var(--space-4) var(--page-margin-mobile);
+  }
+
+  .apply-title {
+    font-size: var(--text-xl);
+  }
+
+  .apply-section {
+    padding: var(--space-4);
+  }
+
+  .step-indicator__label {
+    display: none; /* 모바일: 라벨 숨기고 숫자만 표시 */
+  }
+}

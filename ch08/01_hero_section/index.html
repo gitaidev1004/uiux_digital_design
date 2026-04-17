@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI 기반 공공 웹 접근성 자동 진단 SaaS — 10분 만에 WCAG 2.1 전체 진단·리포트" />
+  <title>AccessAI — 공공 웹 접근성, 이제 AI가 자동으로</title>
+
+  <!-- 웹폰트 — 나눔고딕 (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Myeongjo:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!--  Hero Section  —  랜딩페이지 첫 화면 영역    -->
+  <!-- ============================================ -->
+  <section class="hero" aria-label="서비스 소개">
+    <div class="hero__container">
+
+      <!-- 좌측: 텍스트 영역 -->
+      <div class="hero__content">
+
+        <!-- 신뢰 배지 -->
+        <div class="hero__badge" aria-label="사용 현황">
+          <span class="badge__icon" aria-hidden="true">✓</span>
+          <span class="badge__text">이미 1,200개 공공기관이 신뢰합니다</span>
+        </div>
+
+        <!-- 핵심 헤드라인 — h1은 페이지에 하나만 -->
+        <h1 class="hero__headline">
+          공공 웹 접근성,<br />
+          이제 AI가 <em>자동으로</em>
+        </h1>
+
+        <!-- 서브카피 -->
+        <p class="hero__subheadline">
+          10분 만에 WCAG 2.1 전체 진단·리포트.<br />
+          수동 검토 대비 <strong>90% 시간 절감</strong>.
+        </p>
+
+        <!-- CTA 버튼 그룹 -->
+        <div class="hero__actions">
+          <a href="/signup" class="btn btn--primary" aria-label="무료로 시작하기 — 신용카드 불필요">
+            무료로 시작하기
+            <!-- 화살표 아이콘 -->
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010
+                   1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1
+                   1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+              />
+            </svg>
+          </a>
+
+          <a href="#demo" class="btn btn--secondary">
+            데모 보기
+          </a>
+        </div>
+
+        <!-- 소셜 프루프 — 수치 -->
+        <div class="hero__stats" aria-label="서비스 주요 성과">
+          <div class="stat">
+            <span class="stat__number">1,200+</span>
+            <span class="stat__label">공공기관 이용</span>
+          </div>
+          <div class="stat__divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat__number">94%</span>
+            <span class="stat__label">오류 감소율</span>
+          </div>
+          <div class="stat__divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat__number">10분</span>
+            <span class="stat__label">평균 진단 시간</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 우측: 제품 대시보드 이미지 (실제 이미지 파일로 교체) -->
+      <div class="hero__visual">
+        <!-- 실제 배포 시 WebP 이미지로 교체하세요 -->
+        <picture>
+          <source srcset="dashboard-mobile.webp" media="(max-width: 768px)" />
+          <img
+            src="dashboard-desktop.webp"
+            alt="AI 접근성 진단 대시보드 — 접근성 오류 목록과 수정 제안이 표시된 화면"
+            width="680"
+            height="480"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+        </picture>
+        <!-- 이미지 없을 때 플레이스홀더 (개발 중 표시용) -->
+        <div class="hero__visual-placeholder" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="12" fill="rgba(255,255,255,0.15)"/>
+            <rect x="12" y="12" width="40" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+            <rect x="12" y="24" width="28" height="4" rx="2" fill="rgba(255,255,255,0.3)"/>
+            <rect x="12" y="34" width="40" height="18" rx="4" fill="rgba(255,255,255,0.2)"/>
+          </svg>
+          <p>대시보드 이미지<br/>(dashboard-desktop.webp 교체)</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

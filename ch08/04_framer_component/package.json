@@ -1,0 +1,24 @@
+{
+  "name": "chapter8-framer-components",
+  "version": "1.0.0",
+  "description": "Chapter 8 Framer 코드 컴포넌트 — AnimatedButton",
+  "main": "AnimatedButton.jsx",
+  "scripts": {
+    "dev": "framer-motion 설치 후 Framer 프로젝트에서 직접 사용하세요"
+  },
+  "peerDependencies": {
+    "framer": ">=2.0.0",
+    "framer-motion": ">=10.0.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "framer-motion": "^10.18.0"
+  },
+  "keywords": ["framer", "react", "component", "button", "animation", "ux"],
+  "license": "MIT",
+  "author": "UXAI Academy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-repo/chapter8"
+  }
+}

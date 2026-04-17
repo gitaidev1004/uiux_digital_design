@@ -1,0 +1,167 @@
+/**
+ * service.css
+ * 민원 목록 페이지 (service.html) 전용 스타일
+ *
+ * Chapter 3, 섹션 3.6.4 화면 2 참고
+ */
+
+/* ─────────────────────────────────────────
+   검색 & 필터
+   ───────────────────────────────────────── */
+.service-search {
+  padding: var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.service-search__input-wrap {
+  display: flex;
+  max-width: 640px;
+}
+
+.service-search__input {
+  flex: 1;
+  height: 48px;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-border);
+  border-right: none;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-surface);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.service-search__input:focus {
+  border-color: var(--color-accent);
+}
+
+.service-search__btn {
+  height: 48px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 0 var(--space-5);
+}
+
+/* 카테고리 필터 탭 */
+.filter-tabs {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-base2);
+  font-weight: var(--font-medium);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 36px;
+}
+
+.filter-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filter-tab--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+/* ─────────────────────────────────────────
+   결과 카운트
+   ───────────────────────────────────────── */
+.result-count {
+  font-size: var(--text-base2);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.result-count strong {
+  color: var(--color-accent);
+  font-weight: var(--font-bold);
+}
+
+/* ─────────────────────────────────────────
+   카드 그리드 — CSS Grid 3컬럼
+   ───────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-10);
+}
+
+/* ─────────────────────────────────────────
+   페이지네이션
+   ───────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-6) 0;
+}
+
+.pagination__btn,
+.pagination__page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base2);
+  color: var(--color-text);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pagination__btn:hover,
+.pagination__page:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pagination__page--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+  font-weight: var(--font-bold);
+}
+
+.pagination__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination__ellipsis {
+  color: var(--color-text-muted);
+  padding: 0 var(--space-1);
+}
+
+/* ─────────────────────────────────────────
+   Responsive
+   ───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

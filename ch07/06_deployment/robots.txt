@@ -1,0 +1,62 @@
+# robots.txt — 검색엔진 크롤러 접근 제어
+# 교재 Chapter 7.5.2 ⑤ SEO
+#
+# 위치: 사이트 루트 (예: https://your-domain.com/robots.txt)
+# Google Search Console에서 확인 가능
+
+# ============================================
+# 모든 크롤러 대상 기본 설정
+# ============================================
+User-agent: *
+
+# 허용: 기본적으로 모든 페이지 크롤링 허용
+Allow: /
+
+# 차단: 관리자/사용자 개인 영역
+Disallow: /admin/
+Disallow: /my-page/
+Disallow: /login/
+Disallow: /logout/
+Disallow: /api/
+Disallow: /private/
+
+# 차단: 빌드 결과물 및 설정 파일
+Disallow: /.env
+Disallow: /node_modules/
+Disallow: /.git/
+
+# 차단: 검색 결과 페이지 (중복 콘텐츠 방지)
+Disallow: /search?
+Disallow: /*?q=
+Disallow: /*?page=
+
+# ============================================
+# Googlebot 전용 설정 (선택)
+# ============================================
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+# ============================================
+# 이미지 크롤러 설정
+# ============================================
+User-agent: Googlebot-Image
+Allow: /assets/images/
+Disallow: /assets/private/
+
+# ============================================
+# AI 학습 크롤러 차단 (선택)
+# ============================================
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# ============================================
+# Sitemap 위치 지정 (필수!)
+# ============================================
+Sitemap: https://your-domain.com/sitemap.xml

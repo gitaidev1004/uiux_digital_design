@@ -1,0 +1,161 @@
+{
+  "_description": "Chapter 8 — Design Tokens (공공 서비스 UI 기준)",
+  "_version": "1.0.0",
+  "_usage": "Figma Tokens 플러그인, Style Dictionary, CSS Custom Properties 등에서 활용",
+
+  "color": {
+    "primary": {
+      "50":  { "value": "#E8F2FA", "description": "아주 연한 배경" },
+      "100": { "value": "#C5DCF2", "description": "연한 배경, 호버" },
+      "200": { "value": "#93BCE3", "description": "비활성 테두리" },
+      "300": { "value": "#6096CF", "description": "보조 텍스트" },
+      "400": { "value": "#3D76BC", "description": "중간 강조" },
+      "500": { "value": "#2E7BBF", "description": "주 중간 색상" },
+      "700": { "value": "#1A5A9E", "description": "호버 상태" },
+      "900": { "value": "#003087", "description": "브랜드 주 색상", "wcag_on_white": "7.5:1" },
+      "950": { "value": "#001F5C", "description": "눌림/어두운 강조" }
+    },
+    "neutral": {
+      "white": { "value": "#FFFFFF" },
+      "50":    { "value": "#F8FAFC", "description": "페이지 배경" },
+      "100":   { "value": "#F0F4F8", "description": "카드/섹션 배경" },
+      "200":   { "value": "#E2E8F0", "description": "구분선" },
+      "300":   { "value": "#CBD5E0", "description": "비활성 테두리" },
+      "400":   { "value": "#A0AEC0", "description": "플레이스홀더" },
+      "500":   { "value": "#718096", "description": "보조 텍스트" },
+      "700":   { "value": "#2D3748", "description": "본문 텍스트" },
+      "900":   { "value": "#1A202C", "description": "제목 텍스트" }
+    },
+    "accent": {
+      "yellow": { "value": "#FFD54F", "description": "강조, 배지, 별점", "wcag_on_primary900": "8.9:1" },
+      "orange": { "value": "#FF8F00", "description": "처리중 상태 배지" }
+    },
+    "semantic": {
+      "success":         { "value": "#2E7D32", "description": "성공, 완료" },
+      "success_light":   { "value": "#E8F5E9", "description": "성공 배경" },
+      "warning":         { "value": "#E65100", "description": "주의, 처리중" },
+      "warning_light":   { "value": "#FFF3E0", "description": "주의 배경" },
+      "error":           { "value": "#C62828", "description": "오류, 실패" },
+      "error_light":     { "value": "#FFEBEE", "description": "오류 배경" },
+      "info":            { "value": "#1565C0", "description": "정보, 안내" },
+      "info_light":      { "value": "#E3F2FD", "description": "정보 배경" }
+    },
+    "dark_bg": {
+      "primary": { "value": "#0D1B2A", "description": "어두운 배경 주 색상" },
+      "surface": { "value": "#162536", "description": "어두운 카드 배경" }
+    }
+  },
+
+  "typography": {
+    "font_family": {
+      "heading": {
+        "value": "\"Nanum Gothic\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "description": "제목, 버튼, 레이블 — 고딕 계열"
+      },
+      "body": {
+        "value": "\"Nanum Myeongjo\", \"Noto Serif KR\", Georgia, serif",
+        "description": "본문, 설명 — 명조 계열"
+      },
+      "mono": {
+        "value": "\"Nanum Gothic Coding\", \"D2Coding\", \"Courier New\", monospace",
+        "description": "코드 블록"
+      }
+    },
+    "font_size": {
+      "xs":  { "value": "11px" },
+      "sm":  { "value": "13px" },
+      "md":  { "value": "15px", "description": "본문 기본" },
+      "lg":  { "value": "18px" },
+      "xl":  { "value": "20px" },
+      "2xl": { "value": "24px" },
+      "3xl": { "value": "32px" },
+      "4xl": { "value": "40px" },
+      "5xl": { "value": "52px" }
+    },
+    "font_weight": {
+      "regular": { "value": "400" },
+      "medium":  { "value": "500" },
+      "bold":    { "value": "700" },
+      "black":   { "value": "800" }
+    },
+    "line_height": {
+      "tight":  { "value": "1.2", "description": "제목" },
+      "normal": { "value": "1.5", "description": "버튼, 레이블" },
+      "loose":  { "value": "1.7", "description": "본문, 설명" }
+    },
+    "letter_spacing": {
+      "tight":  { "value": "-0.02em", "description": "대형 제목" },
+      "normal": { "value": "0" },
+      "wide":   { "value": "0.05em", "description": "캡션, 레이블" },
+      "wider":  { "value": "0.1em",  "description": "Eyebrow 텍스트" }
+    }
+  },
+
+  "spacing": {
+    "_note": "4px 베이스 시스템 (1unit = 4px)",
+    "1":   { "value": "4px"   },
+    "2":   { "value": "8px"   },
+    "3":   { "value": "12px"  },
+    "4":   { "value": "16px"  },
+    "5":   { "value": "20px"  },
+    "6":   { "value": "24px"  },
+    "8":   { "value": "32px"  },
+    "10":  { "value": "40px"  },
+    "12":  { "value": "48px"  },
+    "16":  { "value": "64px"  },
+    "20":  { "value": "80px"  },
+    "24":  { "value": "96px"  },
+    "30":  { "value": "120px", "description": "섹션 상하 여백 기본" }
+  },
+
+  "border_radius": {
+    "none": { "value": "0" },
+    "sm":   { "value": "4px"  },
+    "md":   { "value": "8px"  },
+    "lg":   { "value": "12px" },
+    "xl":   { "value": "20px" },
+    "full": { "value": "9999px", "description": "완전 둥근 (배지, 태그)" }
+  },
+
+  "shadow": {
+    "sm":  { "value": "0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)" },
+    "md":  { "value": "0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04)" },
+    "lg":  { "value": "0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06)" },
+    "xl":  { "value": "0 24px 64px rgba(0,0,0,0.14)" },
+    "focus_primary": { "value": "0 0 0 3px rgba(0,48,135,0.25)", "description": "키보드 포커스 링" },
+    "focus_accent":  { "value": "0 0 0 3px rgba(255,213,79,0.6)",  "description": "어두운 배경 포커스" }
+  },
+
+  "breakpoint": {
+    "sm":  { "value": "375px",  "description": "소형 모바일" },
+    "md":  { "value": "768px",  "description": "태블릿 / 모바일 전환점" },
+    "lg":  { "value": "1024px", "description": "소형 데스크톱" },
+    "xl":  { "value": "1280px", "description": "데스크톱 기본" },
+    "2xl": { "value": "1440px", "description": "와이드 데스크톱" },
+    "max_width": { "value": "1200px", "description": "컨테이너 최대 너비" }
+  },
+
+  "z_index": {
+    "base":    { "value": "0"   },
+    "raised":  { "value": "10"  },
+    "overlay": { "value": "50"  },
+    "modal":   { "value": "100" },
+    "toast":   { "value": "200" },
+    "tooltip": { "value": "300" }
+  },
+
+  "transition": {
+    "fast":   { "value": "0.15s ease", "description": "버튼 호버" },
+    "normal": { "value": "0.25s ease", "description": "패널 전환" },
+    "slow":   { "value": "0.4s ease",  "description": "페이지 전환" },
+    "spring": { "value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "description": "스프링 효과" }
+  },
+
+  "accessibility": {
+    "_note": "WCAG 2.1 AA 기준 색상 대비율",
+    "min_contrast_normal": { "value": "4.5:1", "description": "일반 텍스트 (18px 미만)" },
+    "min_contrast_large":  { "value": "3.0:1", "description": "대형 텍스트 (18px 이상 Bold, 24px 이상)" },
+    "min_contrast_ui":     { "value": "3.0:1", "description": "UI 컴포넌트, 그래픽 요소" },
+    "min_touch_target":    { "value": "44px",  "description": "최소 터치 타깃 (WCAG 2.5.5)" }
+  }
+}

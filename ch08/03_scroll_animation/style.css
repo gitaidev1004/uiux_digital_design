@@ -1,0 +1,218 @@
+/* ============================================
+   스크롤 애니메이션 데모 — style.css
+   Chapter 8-4-4: Intersection Observer API
+   ============================================ */
+
+:root {
+  --c-primary: #003087;
+  --c-light:   #F8FAFC;
+  --c-dark:    #0D1B2A;
+  --c-accent:  #FFD54F;
+  --c-white:   #FFFFFF;
+  --f-heading: "Nanum Gothic", "Apple SD Gothic Neo", sans-serif;
+  --f-body:    system-ui, -apple-system, sans-serif;
+  --max-w:     960px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--f-body); color: #2D3748; line-height: 1.6; background: var(--c-white); }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.text-center { text-align: center; }
+
+/* ── 데모 헤더 ── */
+.demo-header {
+  background: linear-gradient(135deg, var(--c-primary), #2E7BBF);
+  color: white;
+  padding: 100px 24px;
+  text-align: center;
+}
+.demo-header h1 {
+  font-family: var(--f-heading);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.demo-header p { font-size: 18px; opacity: 0.8; }
+
+/* ── 섹션 공통 ── */
+.demo-section { padding: 100px 0; }
+.demo-section--alt { background: var(--c-light); }
+.demo-section--dark { background: var(--c-dark); }
+
+.demo-section h2 {
+  font-family: var(--f-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--c-primary);
+  margin-bottom: 48px;
+}
+.demo-section h2.light { color: var(--c-white); }
+
+h3 { font-family: var(--f-heading); font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+
+/* ── 데모 카드 ── */
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+.demo-card {
+  background: white;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  font-family: var(--f-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--c-primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ── 2컬럼 ── */
+.demo-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.demo-two-col div {
+  background: white;
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.demo-two-col p { color: #718096; }
+
+/* ── 카운터 그리드 ── */
+.counter-grid {
+  display: flex;
+  justify-content: center;
+  gap: 64px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+}
+.counter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.counter-item > span:first-child,
+.counter {
+  font-family: var(--f-heading);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--c-accent);
+  line-height: 1;
+}
+.counter-item > span:last-child {
+  font-family: var(--f-heading);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.6);
+}
+
+/* ── 스태거 그리드 ── */
+.stagger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.stagger-item {
+  background: var(--c-primary);
+  color: white;
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  font-family: var(--f-heading);
+  font-size: 18px;
+  font-weight: 700;
+  /* 스태거 딜레이는 JS에서 동적으로 설정 */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.stagger-item.is-visible { opacity: 1; transform: translateY(0); }
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   애니메이션 클래스 정의
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* 공통 트랜지션 기본값 */
+.fade-in-up,
+.fade-in-left,
+.fade-in-right,
+.scale-in {
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+/* 딜레이 유틸리티 */
+.fade-delay-1 { transition-delay: 0.15s; }
+.fade-delay-2 { transition-delay: 0.30s; }
+.fade-delay-3 { transition-delay: 0.45s; }
+
+/* 1. 위에서 아래 (기본) */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+}
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 2. 왼쪽에서 */
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+.fade-in-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 3. 오른쪽에서 */
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+.fade-in-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 4. 확대되며 */
+.scale-in {
+  opacity: 0;
+  transform: scale(0.85);
+}
+.scale-in.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── 접근성 — 애니메이션 축소 모드 ── */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .fade-in-left,
+  .fade-in-right,
+  .scale-in,
+  .stagger-item {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── 반응형 ── */
+@media (max-width: 768px) {
+  .demo-cards, .stagger-grid { grid-template-columns: 1fr; }
+  .demo-two-col { grid-template-columns: 1fr; }
+  .counter-grid { gap: 32px; }
+}

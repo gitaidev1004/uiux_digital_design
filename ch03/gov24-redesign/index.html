@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="정부24 민원서비스 리디자인 - 필요한 민원을 더 쉽고 빠르게">
+  <title>정부24 — 민원서비스 리디자인</title>
+
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS 로드 순서: 토큰 → 리셋 → 컴포넌트 → 페이지 -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/components/nav.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/card.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+<body>
+
+  <!-- ① HEADER: 로고 + GNB -->
+  <header class="site-header" role="banner" id="top">
+    <!-- Desktop GNB -->
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="/" class="gnb__logo" aria-label="정부24 홈으로 이동">
+        <!-- 로고 SVG (실제 구현 시 이미지로 교체) -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="4" fill="var(--color-primary)"/>
+          <path d="M4 8h16M4 12h16M4 16h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        정부24
+      </a>
+
+      <ul class="gnb__menu" role="menubar">
+        <li class="gnb__menu-item" role="none">
+          <a href="/service.html" role="menuitem">민원서비스</a>
+        </li>
+        <li class="gnb__menu-item" role="none">
+          <a href="#" role="menuitem">생활정보</a>
+        </li>
+        <li class="gnb__menu-item" role="none">
+          <a href="#" role="menuitem">마이페이지</a>
+        </li>
+      </ul>
+
+      <div class="gnb__actions">
+        <a href="#" class="btn btn--ghost btn--sm">로그인</a>
+        <a href="/service.html" class="btn btn--primary btn--sm">민원신청</a>
+      </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header" role="navigation" aria-label="모바일 메뉴">
+      <button class="mobile-header__btn" aria-label="메뉴 열기" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <a href="/" class="mobile-header__logo" aria-label="정부24 홈">정부24</a>
+      <button class="mobile-header__btn" aria-label="검색">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+          <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ② MAIN: 핵심 콘텐츠 -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <h1 id="hero-title" class="hero__title">
+            필요한 민원,<br>
+            지금 바로 신청하세요
+          </h1>
+          <p class="hero__desc">24시간 언제든지 온라인으로 처리하세요.<br>주민등록부터 세금 납부까지 한 곳에서.</p>
+          <form class="search-form" role="search" action="/service.html" method="get">
+            <label for="search-input" class="sr-only">민원 검색</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-form__input"
+              name="q"
+              placeholder="찾는 민원을 검색하세요"
+              aria-label="민원 검색"
+              autocomplete="off"
+            >
+            <button type="submit" class="search-form__btn btn btn--primary" aria-label="검색">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              검색
+            </button>
+          </form>
+        </div>
+        <div class="hero__image" aria-hidden="true">
+          <!-- 히어로 이미지 플레이스홀더 -->
+          <div class="hero__img-placeholder">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <rect width="120" height="120" rx="16" fill="#EBF5FB"/>
+              <path d="M30 40h60M30 55h60M30 70h40" stroke="#2E86C1" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="85" cy="85" r="20" fill="#1A3A5C"/>
+              <path d="M78 85l5 5 9-9" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p>민원 서비스<br>일러스트</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Quick Links Section: 자주 찾는 민원 -->
+    <section class="quick-links" aria-labelledby="quick-title">
+      <div class="container">
+        <h2 id="quick-title" class="section-title">자주 찾는 민원</h2>
+        <ul class="quick-links__grid" role="list">
+          <li>
+            <a href="/service.html" class="card card--service" aria-label="주민등록등본 발급 신청">
+              <svg class="card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#EBF5FB"/>
+                <path d="M10 12h20M10 17h20M10 22h14" stroke="#2E86C1" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="29" cy="28" r="7" fill="#2E86C1"/>
+                <path d="M26 28l2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="card__label">주민등록등본</span>
+            </a>
+          </li>
+          <li>
+            <a href="/service.html" class="card card--service" aria-label="주민등록초본 발급 신청">
+              <svg class="card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#E8F8F5"/>
+                <path d="M10 12h20M10 17h20M10 22h14" stroke="#1ABC9C" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="card__label">주민등록초본</span>
+            </a>
+          </li>
+          <li>
+            <a href="/service.html" class="card card--service" aria-label="가족관계증명서 발급">
+              <svg class="card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#EBF5FB"/>
+                <circle cx="20" cy="16" r="5" stroke="#2E86C1" stroke-width="2.5"/>
+                <path d="M10 30c0-5.52 4.48-10 10-10s10 4.48 10 10" stroke="#2E86C1" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="card__label">가족관계증명</span>
+            </a>
+          </li>
+          <li>
+            <a href="/service.html" class="card card--service" aria-label="전입신고">
+              <svg class="card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#FEF9E7"/>
+                <path d="M8 22l12-12 12 12" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="14" y="22" width="12" height="12" rx="1" stroke="#F59E0B" stroke-width="2.5"/>
+              </svg>
+              <span class="card__label">전입신고</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="card card--service" aria-label="지방세 납부">
+              <svg class="card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#FEF2F2"/>
+                <circle cx="20" cy="20" r="10" stroke="#EF4444" stroke-width="2.5"/>
+                <path d="M20 14v6l4 2" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <span class="card__label">세금 납부</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="card card--service" aria-label="복지 혜택 조회">
+              <svg class="card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#EBF5FB"/>
+                <path d="M20 10l2.4 7.3H30l-6.2 4.5 2.4 7.3L20 24.5l-6.2 4.6 2.4-7.3L10 17.3h7.6z" stroke="#2E86C1" stroke-width="2" fill="none"/>
+              </svg>
+              <span class="card__label">복지 조회</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- Notice Section: 공지사항 -->
+    <section class="notice" aria-labelledby="notice-title">
+      <div class="container">
+        <div class="notice__header">
+          <h2 id="notice-title" class="section-title">공지사항</h2>
+          <a href="#" class="notice__more btn btn--ghost btn--sm">전체보기</a>
+        </div>
+        <ul class="notice__list" role="list">
+          <li class="notice__item">
+            <a href="#" class="notice__link">
+              <span class="notice__badge notice__badge--new">NEW</span>
+              <span class="notice__title">2024년 주민등록 등·초본 발급 수수료 안내</span>
+              <time class="notice__date" datetime="2024-01-15">2024.01.15</time>
+            </a>
+          </li>
+          <li class="notice__item">
+            <a href="#" class="notice__link">
+              <span class="notice__title">정부24 서비스 개편 안내 (2024년 1월)</span>
+              <time class="notice__date" datetime="2024-01-10">2024.01.10</time>
+            </a>
+          </li>
+          <li class="notice__item">
+            <a href="#" class="notice__link">
+              <span class="notice__title">간편인증 서비스 확대 안내</span>
+              <time class="notice__date" datetime="2024-01-05">2024.01.05</time>
+            </a>
+          </li>
+          <li class="notice__item">
+            <a href="#" class="notice__link">
+              <span class="notice__title">연말정산 관련 민원 서류 발급 방법 안내</span>
+              <time class="notice__date" datetime="2023-12-28">2023.12.28</time>
+            </a>
+          </li>
+          <li class="notice__item">
+            <a href="#" class="notice__link">
+              <span class="notice__title">정부24 모바일 앱 업데이트 안내</span>
+              <time class="notice__date" datetime="2023-12-20">2023.12.20</time>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+
+  <!-- ③ FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div class="site-footer__info">
+          <p class="site-footer__logo">정부24</p>
+          <p class="site-footer__copy">© 2024 대한민국 정부. All rights reserved.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="하단 메뉴">
+          <ul class="site-footer__links">
+            <li><a href="#">개인정보처리방침</a></li>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">접근성 정책</a></li>
+            <li><a href="#">사이트맵</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
+    <ul class="bottom-nav__list">
+      <li>
+        <a href="/" class="bottom-nav__item bottom-nav__item--active" aria-label="홈" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          홈
+        </a>
+      </li>
+      <li>
+        <a href="/service.html" class="bottom-nav__item" aria-label="민원신청">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="currentColor" stroke-width="2"/>
+            <rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          민원
+        </a>
+      </li>
+      <li>
+        <a href="#" class="bottom-nav__item" aria-label="마이페이지">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 20c0-4 3.58-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          MY
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    // 헤더 스크롤 그림자 효과
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('site-header--scrolled', window.scrollY > 10);
+    });
+  </script>
+</body>
+</html>

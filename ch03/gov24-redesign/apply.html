@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="주민등록등본 발급 신청 — 정부24">
+  <title>민원 신청 — 정부24</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/components/nav.css">
+  <link rel="stylesheet" href="assets/css/components/button.css">
+  <link rel="stylesheet" href="assets/css/components/form.css">
+  <link rel="stylesheet" href="assets/css/pages/apply.css">
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="/" class="gnb__logo" aria-label="정부24 홈으로 이동">정부24</a>
+      <ul class="gnb__menu" role="menubar">
+        <li class="gnb__menu-item" role="none">
+          <a href="/service.html" role="menuitem" aria-current="page">민원서비스</a>
+        </li>
+        <li class="gnb__menu-item" role="none"><a href="#" role="menuitem">생활정보</a></li>
+        <li class="gnb__menu-item" role="none"><a href="#" role="menuitem">마이페이지</a></li>
+      </ul>
+      <div class="gnb__actions">
+        <span class="gnb__user">홍길동 님</span>
+      </div>
+    </nav>
+    <div class="mobile-header">
+      <button class="mobile-header__btn" aria-label="뒤로가기">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <span class="mobile-header__logo">민원 신청</span>
+      <div style="width:44px"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="apply-container">
+
+      <!-- 브레드크럼 -->
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <span class="breadcrumb__item"><a href="/">홈</a></span>
+        <span class="breadcrumb__sep" aria-hidden="true">›</span>
+        <span class="breadcrumb__item"><a href="/service.html">민원서비스</a></span>
+        <span class="breadcrumb__sep" aria-hidden="true">›</span>
+        <span class="breadcrumb__item breadcrumb__item--current" aria-current="page">주민등록등본 발급</span>
+      </nav>
+
+      <h1 class="apply-title">주민등록등본 발급</h1>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" role="list" aria-label="신청 단계">
+        <div class="step-indicator__item step-indicator__item--active" role="listitem">
+          <div class="step-indicator__num" aria-label="현재 단계">1</div>
+          <span class="step-indicator__label">신청 정보 입력</span>
+        </div>
+        <div class="step-indicator__line" aria-hidden="true"></div>
+        <div class="step-indicator__item" role="listitem">
+          <div class="step-indicator__num">2</div>
+          <span class="step-indicator__label">내용 확인</span>
+        </div>
+        <div class="step-indicator__line" aria-hidden="true"></div>
+        <div class="step-indicator__item" role="listitem">
+          <div class="step-indicator__num">3</div>
+          <span class="step-indicator__label">결제</span>
+        </div>
+        <div class="step-indicator__line" aria-hidden="true"></div>
+        <div class="step-indicator__item" role="listitem">
+          <div class="step-indicator__num">4</div>
+          <span class="step-indicator__label">완료</span>
+        </div>
+      </div>
+
+      <!-- 신청 폼 -->
+      <form class="apply-form" novalidate aria-label="주민등록등본 발급 신청서">
+
+        <!-- 신청인 정보 -->
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">신청인 정보</legend>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-field__label" for="applicant-name">
+                이름 <span class="form-field__required" aria-label="필수">*</span>
+              </label>
+              <input
+                class="form-field__input"
+                type="text"
+                id="applicant-name"
+                name="name"
+                value="홍길동"
+                readonly
+                aria-readonly="true"
+                aria-describedby="name-hint"
+              >
+              <p class="form-field__helper" id="name-hint">로그인 정보로 자동 입력됩니다.</p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="applicant-rn">
+                주민등록번호 <span class="form-field__required" aria-label="필수">*</span>
+              </label>
+              <div class="rn-field">
+                <input
+                  class="form-field__input"
+                  type="text"
+                  id="applicant-rn"
+                  name="rn_front"
+                  maxlength="6"
+                  placeholder="앞 6자리"
+                  aria-label="주민등록번호 앞 6자리"
+                  autocomplete="off"
+                >
+                <span class="rn-field__dash" aria-hidden="true">-</span>
+                <input
+                  class="form-field__input rn-field__back"
+                  type="password"
+                  name="rn_back"
+                  maxlength="7"
+                  placeholder="●●●●●●●"
+                  aria-label="주민등록번호 뒤 7자리"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="applicant-phone">
+                연락처 <span class="form-field__required" aria-label="필수">*</span>
+              </label>
+              <input
+                class="form-field__input"
+                type="tel"
+                id="applicant-phone"
+                name="phone"
+                placeholder="010-0000-0000"
+                autocomplete="tel"
+                inputmode="numeric"
+              >
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="applicant-email">이메일</label>
+              <input
+                class="form-field__input"
+                type="email"
+                id="applicant-email"
+                name="email"
+                placeholder="example@email.com"
+                autocomplete="email"
+              >
+              <p class="form-field__helper">처리 결과를 이메일로 받으려면 입력하세요.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 발급 옵션 -->
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">발급 옵션</legend>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-field__label" for="issue-count">
+                발급 부수 <span class="form-field__required" aria-label="필수">*</span>
+              </label>
+              <select class="form-field__select" id="issue-count" name="count">
+                <option value="1">1부</option>
+                <option value="2">2부</option>
+                <option value="3">3부</option>
+                <option value="4">4부</option>
+                <option value="5">5부</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="purpose">
+                용도 <span class="form-field__required" aria-label="필수">*</span>
+              </label>
+              <select class="form-field__select" id="purpose" name="purpose">
+                <option value="">선택해주세요</option>
+                <option value="general">일반</option>
+                <option value="finance">금융</option>
+                <option value="insurance">보험</option>
+                <option value="employment">취업/학교</option>
+                <option value="other">기타</option>
+              </select>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label class="form-field__label">수령 방법 <span class="form-field__required" aria-label="필수">*</span></label>
+              <div class="form-radio-group form-radio-group--row" role="radiogroup" aria-labelledby="delivery-label">
+                <label class="form-radio">
+                  <input type="radio" name="delivery" value="online" checked> 온라인 발급 (PDF 다운로드)
+                </label>
+                <label class="form-radio">
+                  <input type="radio" name="delivery" value="visit"> 방문 수령
+                </label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 동의 항목 -->
+        <fieldset class="apply-section">
+          <legend class="apply-section__title">동의 항목</legend>
+          <div class="form-check-group">
+            <label class="form-check">
+              <input type="checkbox" name="agree_privacy" required aria-required="true">
+              <span>개인정보 수집·이용에 동의합니다 (필수) <a href="#" class="agree-detail-link">전문보기</a></span>
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="agree_service" required aria-required="true">
+              <span>민원 처리 위임에 동의합니다 (필수) <a href="#" class="agree-detail-link">전문보기</a></span>
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="agree_marketing">
+              <span>서비스 안내 수신에 동의합니다 (선택)</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- 폼 액션 -->
+        <div class="form-actions">
+          <a href="/service.html" class="btn btn--secondary">이전 단계</a>
+          <button type="submit" class="btn btn--primary btn--lg" id="submit-btn" disabled>
+            다음 단계 →
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo" style="background:var(--color-primary);padding:32px 0">
+    <div class="container">
+      <p style="color:rgba(255,255,255,0.7);font-size:14px;text-align:center">© 2024 대한민국 정부. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 헤더 스크롤 효과
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('site-header--scrolled', window.scrollY > 10);
+    });
+
+    // 필수 항목 모두 입력 시 submit 버튼 활성화
+    const form = document.querySelector('.apply-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const requiredFields = form.querySelectorAll('[required], [aria-required="true"]');
+
+    function checkFormValidity() {
+      const allFilled = Array.from(requiredFields).every(field => {
+        if (field.type === 'checkbox') return field.checked;
+        return field.value.trim() !== '';
+      });
+      submitBtn.disabled = !allFilled;
+    }
+
+    requiredFields.forEach(field => {
+      field.addEventListener('input', checkFormValidity);
+      field.addEventListener('change', checkFormValidity);
+    });
+
+    // 전화번호 자동 하이픈
+    const phoneInput = document.getElementById('applicant-phone');
+    phoneInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length >= 7) v = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+      else if (v.length >= 4) v = v.slice(0,3) + '-' + v.slice(3);
+      e.target.value = v;
+    });
+  </script>
+</body>
+</html>

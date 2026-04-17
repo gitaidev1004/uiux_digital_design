@@ -1,0 +1,224 @@
+/**
+ * breakpoints.css
+ * 반응형 브레이크포인트 정의
+ *
+ * 교재 Chapter 1, 섹션 1.3.7 참고
+ * Mobile First 전략: 작은 화면부터 설계하고 큰 화면에서 기능 추가.
+ *
+ * 브레이크포인트 기준값:
+ *   xs :  ~375px  (소형 모바일)
+ *   sm : 376px~768px  (모바일 / 소형 태블릿)
+ *   md : 769px~1024px (태블릿)
+ *   lg : 1025px~1280px (소형 데스크톱)
+ *   xl : 1281px 이상  (대형 데스크톱)
+ */
+
+
+/* ───────────────────────────────────────────────
+   CSS 커스텀 프로퍼티 — 브레이크포인트 값
+   (JavaScript에서 참조 용이)
+   ─────────────────────────────────────────────── */
+:root {
+  --bp-xs:  375px;
+  --bp-sm:  768px;
+  --bp-md: 1024px;
+  --bp-lg: 1280px;
+}
+
+
+/* ═══════════════════════════════════════════════
+   Mobile First 미디어 쿼리
+   (min-width 기반: 작은 화면 → 큰 화면 순)
+   ═══════════════════════════════════════════════ */
+
+/* xs: ~375px (소형 모바일) — 기본 스타일 (미디어 쿼리 없음) */
+/*
+  · 단일 컬럼 레이아웃
+  · 최소 기능만 표시
+  · 하단 탭 내비게이션
+  · 터치 영역 최소 44×44px
+*/
+
+/* sm: 376px 이상 (모바일 / 소형 태블릿) */
+@media (min-width: 376px) {
+  /* 단일 컬럼 유지, 제스처 인터랙션 고려 */
+  .hide-xs-only { display: block; }
+}
+
+/* md: 769px 이상 (태블릿) */
+@media (min-width: 769px) {
+  /*
+    · 2컬럼 레이아웃
+    · 사이드바 접기/펼치기 가능
+    · GNB 부분 표시
+  */
+  .sidebar {
+    display: block;
+    width: 240px;
+    flex-shrink: 0;
+  }
+
+  .main-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* 모바일 탭바 숨김 */
+  .mobile-tab-bar {
+    display: none;
+  }
+}
+
+/* lg: 1025px 이상 (소형 데스크톱) */
+@media (min-width: 1025px) {
+  /*
+    · 3~4컬럼 레이아웃
+    · GNB 완전 표시
+    · 페이지 좌우 여백 80px
+  */
+  .gnb-full {
+    display: flex;
+  }
+
+  .gnb-hamburger {
+    display: none;
+  }
+}
+
+/* xl: 1281px 이상 (대형 데스크톱) */
+@media (min-width: 1281px) {
+  /*
+    · 최대 컨텐츠 폭 1200px 고정
+    · 좌우 여백 자동 (중앙 정렬)
+  */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════
+   반응형 유틸리티 클래스
+   ═══════════════════════════════════════════════ */
+
+/* 표시/숨김 유틸리티 */
+.hidden           { display: none !important; }
+.visible          { display: block !important; }
+
+/* Mobile에서만 표시 (sm 미만) */
+.show-mobile-only { display: block; }
+@media (min-width: 769px) {
+  .show-mobile-only { display: none; }
+}
+
+/* Desktop에서만 표시 (lg 이상) */
+.show-desktop-only { display: none; }
+@media (min-width: 1025px) {
+  .show-desktop-only { display: block; }
+}
+
+/* Tablet 이상에서 표시 (md 이상) */
+.show-tablet-up { display: none; }
+@media (min-width: 769px) {
+  .show-tablet-up { display: block; }
+}
+
+
+/* ═══════════════════════════════════════════════
+   반응형 타이포그래피
+   ═══════════════════════════════════════════════ */
+:root {
+  /* Mobile 기본 */
+  --font-size-h1: 24px;
+  --font-size-h2: 20px;
+  --font-size-h3: 18px;
+  --font-size-body: 14px;
+  --font-size-caption: 12px;
+
+  --line-height-heading: 1.3;
+  --line-height-body:    1.6;
+}
+
+/* Tablet 이상: 폰트 크기 확대 */
+@media (min-width: 769px) {
+  :root {
+    --font-size-h1: 32px;
+    --font-size-h2: 24px;
+    --font-size-h3: 20px;
+    --font-size-body: 16px;
+  }
+}
+
+/* Desktop 이상: 최종 크기 */
+@media (min-width: 1025px) {
+  :root {
+    --font-size-h1: 40px;
+    --font-size-h2: 28px;
+    --font-size-h3: 22px;
+  }
+}
+
+h1 { font-size: var(--font-size-h1); line-height: var(--line-height-heading); }
+h2 { font-size: var(--font-size-h2); line-height: var(--line-height-heading); }
+h3 { font-size: var(--font-size-h3); line-height: var(--line-height-heading); }
+body, p { font-size: var(--font-size-body); line-height: var(--line-height-body); }
+caption, small { font-size: var(--font-size-caption); }
+
+
+/* ═══════════════════════════════════════════════
+   Thumb Zone 고려 — 하단 탭바 (Mobile)
+   오른손 엄지가 닿기 편한 영역에 주요 액션 배치
+   ═══════════════════════════════════════════════ */
+.mobile-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;          /* 8pt Grid: 56px (7 × 8px) */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  z-index: 100;
+
+  /* Safe area 대응 (iPhone 노치/홈바 영역) */
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.mobile-tab-bar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width:  44px;   /* 터치 영역 최소 44px */
+  min-height: 44px;
+  gap: 4px;           /* --spacing-xs */
+  font-size: 10px;
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.mobile-tab-bar__item--active {
+  color: #1d4ed8;  /* 활성 탭: 파란색 */
+  font-weight: bold;
+}
+
+/* 탭바가 있을 때 페이지 하단 여백 확보 */
+.page-with-tab-bar {
+  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0));
+}
+
+/* Desktop에서는 탭바 숨김 */
+@media (min-width: 769px) {
+  .mobile-tab-bar {
+    display: none;
+  }
+  .page-with-tab-bar {
+    padding-bottom: 0;
+  }
+}

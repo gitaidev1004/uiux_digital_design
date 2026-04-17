@@ -1,0 +1,216 @@
+/**
+ * 디자인 토큰 — CSS Custom Properties
+ * 자동 생성: Style Dictionary
+ * 소스: tokens.json → sd.config.json → output/variables.css
+ *
+ * 사용 방법:
+ *   @import 'output/variables.css';
+ *   또는 index.html <head>에 <link rel="stylesheet" href="variables.css">
+ */
+
+:root {
+
+  /* ============================================
+     PRIMITIVES — 원시 색상 팔레트
+     ============================================ */
+
+  /* Blue Scale */
+  --primitives-blue-50:  #EFF6FF;
+  --primitives-blue-100: #DBEAFE;
+  --primitives-blue-200: #BFDBFE;
+  --primitives-blue-300: #93C5FD;
+  --primitives-blue-400: #60A5FA;
+  --primitives-blue-500: #3B82F6;
+  --primitives-blue-600: #2563EB;
+  --primitives-blue-700: #1D4ED8;
+  --primitives-blue-800: #1E40AF;
+  --primitives-blue-900: #1E3A5F;
+
+  /* Gray Scale */
+  --primitives-gray-0:   #FFFFFF;
+  --primitives-gray-50:  #F9FAFB;
+  --primitives-gray-100: #F3F4F6;
+  --primitives-gray-200: #E5E7EB;
+  --primitives-gray-300: #D1D5DB;
+  --primitives-gray-400: #9CA3AF;
+  --primitives-gray-500: #6B7280;
+  --primitives-gray-600: #4B5563;
+  --primitives-gray-700: #374151;
+  --primitives-gray-800: #1F2937;
+  --primitives-gray-900: #111827;
+
+  /* Green Scale */
+  --primitives-green-100: #D1FAE5;
+  --primitives-green-500: #10B981;
+  --primitives-green-600: #059669;
+  --primitives-green-700: #047857;
+  --primitives-green-800: #1A8754;
+  --primitives-green-900: #146B43;
+
+  /* Red / Yellow */
+  --primitives-red-100:    #FEE2E2;
+  --primitives-red-500:    #EF4444;
+  --primitives-red-600:    #DC2626;
+  --primitives-yellow-100: #FEF3C7;
+  --primitives-yellow-500: #F59E0B;
+  --primitives-yellow-600: #D97706;
+
+  /* ============================================
+     PRIMITIVES — 간격 (Spacing, 8pt Grid)
+     ============================================ */
+  --primitives-spacing-0:  0px;
+  --primitives-spacing-1:  4px;
+  --primitives-spacing-2:  8px;
+  --primitives-spacing-3:  12px;
+  --primitives-spacing-4:  16px;
+  --primitives-spacing-5:  20px;
+  --primitives-spacing-6:  24px;
+  --primitives-spacing-8:  32px;
+  --primitives-spacing-10: 40px;
+  --primitives-spacing-12: 48px;
+  --primitives-spacing-16: 64px;
+  --primitives-spacing-20: 80px;
+  --primitives-spacing-24: 96px;
+  --primitives-spacing-30: 120px;
+
+  /* ============================================
+     PRIMITIVES — 타이포그래피
+     ============================================ */
+  --primitives-font-size-xs:   12px; /* Caption */
+  --primitives-font-size-sm:   14px; /* Body Small */
+  --primitives-font-size-base: 16px; /* Body Default */
+  --primitives-font-size-lg:   18px; /* Body Large / CTA */
+  --primitives-font-size-xl:   20px; /* Subtitle */
+  --primitives-font-size-2xl:  24px; /* H4 */
+  --primitives-font-size-3xl:  30px; /* H3 */
+  --primitives-font-size-4xl:  36px; /* H2 */
+  --primitives-font-size-5xl:  48px; /* H1 */
+
+  /* ============================================
+     PRIMITIVES — Border Radius
+     ============================================ */
+  --primitives-border-radius-none: 0px;
+  --primitives-border-radius-sm:   4px;
+  --primitives-border-radius-md:   8px;
+  --primitives-border-radius-lg:   12px;
+  --primitives-border-radius-xl:   16px;
+  --primitives-border-radius-full: 9999px;
+
+  /* ============================================
+     PRIMITIVES — Shadow
+     ============================================ */
+  --primitives-shadow-sm:    0 1px 2px rgba(0,0,0,0.05);
+  --primitives-shadow-md:    0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+  --primitives-shadow-lg:    0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  --primitives-shadow-xl:    0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  --primitives-shadow-focus: 0 0 0 3px rgba(59,130,246,0.4);
+
+  /* ============================================
+     SEMANTIC — 의미 기반 색상 토큰
+     ============================================ */
+  --color-primary:           var(--primitives-blue-900);
+  --color-primary-hover:     var(--primitives-blue-700);
+  --color-interactive:       var(--primitives-blue-500);
+  --color-surface:           var(--primitives-gray-0);
+  --color-background:        var(--primitives-gray-50);
+  --color-background-subtle: var(--primitives-gray-100);
+  --color-text-default:      var(--primitives-gray-900);
+  --color-text-subtle:       var(--primitives-gray-500);
+  --color-text-disabled:     var(--primitives-gray-400);
+  --color-text-inverse:      var(--primitives-gray-0);
+  --color-border:            var(--primitives-gray-200);
+  --color-border-strong:     var(--primitives-gray-400);
+  --color-success:           var(--primitives-green-600);
+  --color-success-subtle:    var(--primitives-green-100);
+  --color-error:             var(--primitives-red-600);
+  --color-error-subtle:      var(--primitives-red-100);
+  --color-warning:           var(--primitives-yellow-600);
+  --color-warning-subtle:    var(--primitives-yellow-100);
+  --color-cta:               var(--primitives-green-800);
+  --color-cta-hover:         var(--primitives-green-900);
+
+  /* SEMANTIC — 간격 */
+  --spacing-xs:  var(--primitives-spacing-1);  /*  4px */
+  --spacing-sm:  var(--primitives-spacing-2);  /*  8px */
+  --spacing-md:  var(--primitives-spacing-4);  /* 16px */
+  --spacing-lg:  var(--primitives-spacing-6);  /* 24px */
+  --spacing-xl:  var(--primitives-spacing-8);  /* 32px */
+  --spacing-2xl: var(--primitives-spacing-12); /* 48px */
+  --spacing-3xl: var(--primitives-spacing-16); /* 64px */
+
+  /* ============================================
+     COMPONENT — Button 토큰
+     ============================================ */
+  --button-primary-bg:        var(--color-interactive);
+  --button-primary-hover-bg:  var(--color-primary-hover);
+  --button-primary-text:      var(--color-text-inverse);
+  --button-secondary-border:  var(--color-interactive);
+  --button-secondary-text:    var(--color-interactive);
+  --button-disabled-bg:       var(--primitives-gray-200);
+  --button-disabled-text:     var(--color-text-disabled);
+  --button-cta-bg:            var(--color-cta);
+  --button-cta-hover-bg:      var(--color-cta-hover);
+  --button-border-radius:     var(--primitives-border-radius-md);
+  --button-padding-y-sm:      var(--spacing-sm);
+  --button-padding-x-sm:      var(--spacing-md);
+  --button-padding-y-md:      var(--primitives-spacing-3);
+  --button-padding-x-md:      var(--spacing-lg);
+  --button-padding-y-lg:      14px;
+  --button-padding-x-lg:      var(--spacing-xl);
+
+  /* ============================================
+     COMPONENT — Input 토큰
+     ============================================ */
+  --input-bg:             var(--color-surface);
+  --input-border:         var(--color-border);
+  --input-focus-border:   var(--color-interactive);
+  --input-error-border:   var(--color-error);
+  --input-placeholder:    var(--color-text-subtle);
+  --input-text:           var(--color-text-default);
+  --input-disabled-bg:    var(--color-background-subtle);
+  --input-border-radius:  var(--primitives-border-radius-md);
+
+  /* ============================================
+     COMPONENT — Card 토큰
+     ============================================ */
+  --card-bg:           var(--color-surface);
+  --card-border:       var(--color-border);
+  --card-shadow:       var(--primitives-shadow-md);
+  --card-hover-shadow: var(--primitives-shadow-lg);
+  --card-border-radius:var(--primitives-border-radius-lg);
+  --card-padding:      var(--spacing-lg);
+}
+
+/* ============================================
+   다크 모드 — Semantic 토큰 재정의
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary:           var(--primitives-blue-400);
+    --color-primary-hover:     var(--primitives-blue-300);
+    --color-interactive:       var(--primitives-blue-400);
+    --color-surface:           var(--primitives-gray-800);
+    --color-background:        var(--primitives-gray-900);
+    --color-background-subtle: var(--primitives-gray-700);
+    --color-text-default:      var(--primitives-gray-50);
+    --color-text-subtle:       var(--primitives-gray-400);
+    --color-text-disabled:     var(--primitives-gray-600);
+    --color-border:            var(--primitives-gray-700);
+    --color-border-strong:     var(--primitives-gray-500);
+  }
+}
+
+/* 강제 다크 모드 (JS로 class 토글 방식) */
+[data-theme="dark"] {
+  --color-primary:           var(--primitives-blue-400);
+  --color-primary-hover:     var(--primitives-blue-300);
+  --color-interactive:       var(--primitives-blue-400);
+  --color-surface:           var(--primitives-gray-800);
+  --color-background:        var(--primitives-gray-900);
+  --color-background-subtle: var(--primitives-gray-700);
+  --color-text-default:      var(--primitives-gray-50);
+  --color-text-subtle:       var(--primitives-gray-400);
+  --color-text-disabled:     var(--primitives-gray-600);
+  --color-border:            var(--primitives-gray-700);
+  --color-border-strong:     var(--primitives-gray-500);
+}

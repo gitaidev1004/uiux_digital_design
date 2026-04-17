@@ -1,0 +1,199 @@
+/**
+ * flexbox-guide.md → flexbox-examples.css
+ * Flexbox 완전 정복 실전 예제
+ *
+ * Chapter 3, 섹션 3.5.2 참고
+ * Figma Auto Layout과 1:1 대응 예제 포함
+ */
+
+
+/* ═══════════════════════════════════════════
+   FLEXBOX 컨테이너 속성 완전판
+   ═══════════════════════════════════════════ */
+
+.flex-demo {
+
+  /* ── 필수 ── */
+  display: flex;                  /* Flex 컨테이너 활성화 */
+
+  /* ── Direction (방향) ── */
+  flex-direction: row;            /* Figma: Direction Horizontal */
+  flex-direction: column;         /* Figma: Direction Vertical */
+  flex-direction: row-reverse;    /* 역방향 가로 */
+  flex-direction: column-reverse; /* 역방향 세로 */
+
+  /* ── Justify Content (주축 정렬) ── */
+  justify-content: flex-start;    /* Figma: Alignment Left */
+  justify-content: center;        /* Figma: Alignment Center */
+  justify-content: flex-end;      /* Figma: Alignment Right */
+  justify-content: space-between; /* Figma: Alignment Space Between */
+  justify-content: space-around;  /* 양쪽에도 절반 간격 */
+  justify-content: space-evenly;  /* 모든 간격 동일 */
+
+  /* ── Align Items (교차축 정렬) ── */
+  align-items: flex-start;   /* Figma: Counter Axis Top */
+  align-items: center;       /* Figma: Counter Axis Center */
+  align-items: flex-end;     /* Figma: Counter Axis Bottom */
+  align-items: stretch;      /* 기본값: 교차축 전체 채우기 */
+  align-items: baseline;     /* 텍스트 기준선 정렬 */
+
+  /* ── Gap (간격) ── */
+  gap: 16px;                 /* Figma: Spacing between items (상하좌우 동일) */
+  gap: 12px 20px;            /* row-gap column-gap (세로갭 가로갭) */
+  row-gap: 12px;             /* 행 간격만 */
+  column-gap: 20px;          /* 열 간격만 */
+
+  /* ── Padding ── */
+  padding: 16px 24px;        /* Figma: Padding 상하16px 좌우24px */
+
+  /* ── Wrap (줄바꿈) ── */
+  flex-wrap: nowrap;         /* 기본: 한 줄 유지 (넘쳐도) */
+  flex-wrap: wrap;           /* Figma: Wrap 활성화 */
+  flex-wrap: wrap-reverse;   /* 역방향 줄바꿈 */
+}
+
+
+/* ═══════════════════════════════════════════
+   FLEX 아이템 속성 완전판
+   ═══════════════════════════════════════════ */
+
+.flex-item {
+
+  /* ── Flex (단축 속성) ── */
+  flex: 1;             /* Figma: Fill Container — 남은 공간 채우기 */
+  flex: 0 0 auto;      /* Figma: Hug Contents — 크기 고정, 축소 안됨 */
+  flex: 0 0 300px;     /* Figma: Fixed 300px */
+
+  /* ── 개별 속성 ── */
+  flex-grow: 1;        /* 남은 공간을 이 아이템이 채움 */
+  flex-shrink: 0;      /* 공간 부족 시 축소 방지 */
+  flex-basis: 300px;   /* 기본 크기 (늘기 전 초기 크기) */
+
+  /* ── Self 정렬 (개별 아이템) ── */
+  align-self: center;  /* 이 아이템만 교차축 중앙 */
+  align-self: flex-end;
+
+  /* ── 순서 변경 ── */
+  order: 2;            /* 기본 0. 숫자가 작을수록 앞 */
+}
+
+
+/* ═══════════════════════════════════════════
+   실전 패턴 예제
+   ═══════════════════════════════════════════ */
+
+/* 패턴 1: GNB — 로고 좌측, 액션 우측 */
+.gnb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 80px;
+  height: 64px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.gnb__menu {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.gnb__actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+  .gnb { padding: 0 16px; }
+  .gnb__menu { display: none; } /* 햄버거 메뉴로 대체 */
+}
+
+
+/* 패턴 2: 카드 Footer — 가격 좌측, 버튼 우측 */
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #E5E7EB;
+}
+
+
+/* 패턴 3: 폼 액션 — 이전/다음 버튼 배치 */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 32px;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* 모바일: 세로 스택 (역순으로) */
+@media (max-width: 768px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+  .form-actions .btn { width: 100%; }
+}
+
+
+/* 패턴 4: 검색폼 — 인풋 늘어나고 버튼 고정 */
+.search-form {
+  display: flex;
+  gap: 0;
+  max-width: 480px;
+}
+
+.search-form__input {
+  flex: 1;          /* 남은 공간 모두 차지 */
+  height: 48px;
+  border-radius: 8px 0 0 8px;
+}
+
+.search-form__btn {
+  flex: 0 0 auto;   /* 버튼 크기 고정 */
+  border-radius: 0 8px 8px 0;
+}
+
+
+/* 패턴 5: 공지사항 리스트 아이템 */
+.notice__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.notice__title {
+  flex: 1;          /* 제목이 남은 공간 차지 */
+  min-width: 0;     /* 텍스트 말줄임을 위한 필수 설정 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice__date {
+  flex-shrink: 0;   /* 날짜는 줄어들지 않음 */
+}
+
+
+/* 패턴 6: 뱃지 + 텍스트 조합 */
+.badge-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+}

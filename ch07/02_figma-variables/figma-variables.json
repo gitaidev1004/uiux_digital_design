@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tokens-studio/tokens-studio-for-figma/main/token.schema.json",
+  "$metadata": {
+    "tokenSetOrder": ["primitives", "semantic/light", "semantic/dark", "component"]
+  },
+
+  "primitives": {
+    "blue": {
+      "50":  { "$value": "#EFF6FF", "$type": "color" },
+      "500": { "$value": "#3B82F6", "$type": "color" },
+      "700": { "$value": "#1D4ED8", "$type": "color" },
+      "900": { "$value": "#1E3A5F", "$type": "color" }
+    },
+    "gray": {
+      "0":   { "$value": "#FFFFFF", "$type": "color" },
+      "50":  { "$value": "#F9FAFB", "$type": "color" },
+      "100": { "$value": "#F3F4F6", "$type": "color" },
+      "200": { "$value": "#E5E7EB", "$type": "color" },
+      "400": { "$value": "#9CA3AF", "$type": "color" },
+      "500": { "$value": "#6B7280", "$type": "color" },
+      "700": { "$value": "#374151", "$type": "color" },
+      "800": { "$value": "#1F2937", "$type": "color" },
+      "900": { "$value": "#111827", "$type": "color" }
+    },
+    "green": {
+      "800": { "$value": "#1A8754", "$type": "color" },
+      "900": { "$value": "#146B43", "$type": "color" }
+    }
+  },
+
+  "semantic/light": {
+    "color": {
+      "primary":     { "$value": "{primitives.blue.900}",  "$type": "color" },
+      "interactive": { "$value": "{primitives.blue.500}",  "$type": "color" },
+      "surface":     { "$value": "{primitives.gray.0}",    "$type": "color" },
+      "background":  { "$value": "{primitives.gray.50}",   "$type": "color" },
+      "text": {
+        "default":  { "$value": "{primitives.gray.900}", "$type": "color" },
+        "subtle":   { "$value": "{primitives.gray.500}", "$type": "color" },
+        "disabled": { "$value": "{primitives.gray.400}", "$type": "color" },
+        "inverse":  { "$value": "{primitives.gray.0}",   "$type": "color" }
+      },
+      "border": { "$value": "{primitives.gray.200}", "$type": "color" }
+    }
+  },
+
+  "semantic/dark": {
+    "color": {
+      "primary":     { "$value": "{primitives.blue.500}",  "$type": "color" },
+      "interactive": { "$value": "{primitives.blue.500}",  "$type": "color" },
+      "surface":     { "$value": "{primitives.gray.800}",  "$type": "color" },
+      "background":  { "$value": "{primitives.gray.900}",  "$type": "color" },
+      "text": {
+        "default":  { "$value": "{primitives.gray.50}",  "$type": "color" },
+        "subtle":   { "$value": "{primitives.gray.400}", "$type": "color" },
+        "disabled": { "$value": "{primitives.gray.500}", "$type": "color" },
+        "inverse":  { "$value": "{primitives.gray.900}", "$type": "color" }
+      },
+      "border": { "$value": "{primitives.gray.700}", "$type": "color" }
+    }
+  },
+
+  "component": {
+    "button": {
+      "primary": {
+        "background":  { "$value": "{semantic/light.color.interactive}", "$type": "color" },
+        "text":        { "$value": "{semantic/light.color.text.inverse}", "$type": "color" },
+        "borderRadius":{ "$value": "8", "$type": "borderRadius" }
+      },
+      "cta": {
+        "background":  { "$value": "{primitives.green.800}", "$type": "color" },
+        "hover":       { "$value": "{primitives.green.900}", "$type": "color" },
+        "text":        { "$value": "{primitives.gray.0}",    "$type": "color" }
+      }
+    },
+    "card": {
+      "background":   { "$value": "{semantic/light.color.surface}",  "$type": "color" },
+      "border":       { "$value": "{semantic/light.color.border}",   "$type": "color" },
+      "borderRadius": { "$value": "12", "$type": "borderRadius" },
+      "shadow":       { "$value": "0 4px 6px -1px rgba(0,0,0,0.1)", "$type": "boxShadow" }
+    },
+    "input": {
+      "background":    { "$value": "{semantic/light.color.surface}",      "$type": "color" },
+      "border":        { "$value": "{semantic/light.color.border}",        "$type": "color" },
+      "focusBorder":   { "$value": "{semantic/light.color.interactive}",   "$type": "color" },
+      "placeholder":   { "$value": "{semantic/light.color.text.subtle}",   "$type": "color" },
+      "borderRadius":  { "$value": "8", "$type": "borderRadius" }
+    }
+  }
+}

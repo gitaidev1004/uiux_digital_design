@@ -1,0 +1,268 @@
+/**
+ * Button 컴포넌트 — Figma Dev Mode CSS 추출
+ * 교재 Chapter 7.2.5, 7.3.2
+ *
+ * Variant: Primary / Secondary / Ghost / Danger / CTA / Link
+ * Size:    Small / Medium / Large
+ * State:   Default / Hover / Pressed / Disabled / Loading
+ */
+
+/* ============================================
+   Base Reset
+   ============================================ */
+.btn {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'NanumGothic', 'Noto Sans KR', sans-serif;
+  font-style: normal;
+  line-height: 1.4;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--button-border-radius, 8px);
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out,
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    opacity 0.15s ease-out;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--primitives-shadow-focus, 0 0 0 3px rgba(59,130,246,0.4));
+}
+
+/* ============================================
+   SIZE — Small
+   ============================================ */
+.btn--sm {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+/* SIZE — Medium (기본) */
+.btn--md {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* SIZE — Large */
+.btn--lg {
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ============================================
+   VARIANT — Primary
+   Default / Hover / Pressed / Disabled / Loading
+   ============================================ */
+.btn--primary {
+  background: var(--button-primary-bg, #3B82F6);
+  color: var(--button-primary-text, #FFFFFF);
+  border: 2px solid transparent;
+}
+
+.btn--primary:hover:not(:disabled):not(.btn--loading) {
+  background: var(--button-primary-hover-bg, #1D4ED8);
+  transform: translateY(-1px);
+}
+
+.btn--primary:active:not(:disabled):not(.btn--loading) {
+  background: var(--primitives-blue-800, #1E40AF);
+  transform: translateY(0);
+}
+
+/* ============================================
+   VARIANT — Secondary (Outlined)
+   ============================================ */
+.btn--secondary {
+  background: transparent;
+  color: var(--button-secondary-text, #3B82F6);
+  border: 2px solid var(--button-secondary-border, #3B82F6);
+}
+
+.btn--secondary:hover:not(:disabled):not(.btn--loading) {
+  background: var(--primitives-blue-50, #EFF6FF);
+  border-color: var(--primitives-blue-700, #1D4ED8);
+  color: var(--primitives-blue-700, #1D4ED8);
+}
+
+.btn--secondary:active:not(:disabled):not(.btn--loading) {
+  background: var(--primitives-blue-100, #DBEAFE);
+}
+
+/* ============================================
+   VARIANT — Ghost (배경 없음)
+   ============================================ */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-interactive, #3B82F6);
+  border: 2px solid transparent;
+}
+
+.btn--ghost:hover:not(:disabled):not(.btn--loading) {
+  background: var(--primitives-blue-50, #EFF6FF);
+}
+
+.btn--ghost:active:not(:disabled):not(.btn--loading) {
+  background: var(--primitives-blue-100, #DBEAFE);
+}
+
+/* ============================================
+   VARIANT — Danger
+   ============================================ */
+.btn--danger {
+  background: var(--color-error, #DC2626);
+  color: #FFFFFF;
+  border: 2px solid transparent;
+}
+
+.btn--danger:hover:not(:disabled):not(.btn--loading) {
+  background: #B91C1C;
+  transform: translateY(-1px);
+}
+
+.btn--danger:active:not(:disabled):not(.btn--loading) {
+  background: #991B1B;
+  transform: translateY(0);
+}
+
+/* ============================================
+   VARIANT — CTA (Call to Action, 녹색)
+   ============================================ */
+.btn--cta {
+  background: var(--button-cta-bg, #1A8754);
+  color: #FFFFFF;
+  border: 2px solid transparent;
+}
+
+.btn--cta:hover:not(:disabled):not(.btn--loading) {
+  background: var(--button-cta-hover-bg, #146B43);
+  transform: translateY(-2px);
+}
+
+.btn--cta:active:not(:disabled):not(.btn--loading) {
+  background: #0F5233;
+  transform: translateY(0);
+}
+
+/* ============================================
+   VARIANT — Link (링크형)
+   ============================================ */
+.btn--link {
+  background: transparent;
+  color: var(--color-interactive, #3B82F6);
+  border: 2px solid transparent;
+  padding-left: 4px;
+  padding-right: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.btn--link:hover:not(:disabled):not(.btn--loading) {
+  color: var(--primitives-blue-700, #1D4ED8);
+}
+
+/* ============================================
+   STATE — Disabled
+   [Annotation] 비활성 상태: pointer-events none, opacity 0.5
+   ============================================ */
+.btn:disabled,
+.btn--disabled {
+  background: var(--button-disabled-bg, #E5E7EB) !important;
+  color: var(--button-disabled-text, #9CA3AF) !important;
+  border-color: transparent !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+/* ============================================
+   STATE — Loading
+   [Annotation] 클릭 후 API 응답 대기 중. 스피너 표시, 클릭 방지
+   ============================================ */
+.btn--loading {
+  cursor: wait !important;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.btn--loading .btn__text {
+  opacity: 0;
+}
+
+.btn__spinner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   ICON 버튼 전용
+   ============================================ */
+.btn--icon-only {
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.btn--icon-only.btn--sm { padding: 8px; }
+.btn--icon-only.btn--lg { padding: 14px; }
+
+/* ============================================
+   전체 너비 버튼
+   ============================================ */
+.btn--full-width {
+  width: 100%;
+}
+
+/* ============================================
+   버튼 그룹 (Button Group)
+   [Annotation] 연속된 버튼의 경우 gap 없이 border 병합
+   ============================================ */
+.btn-group {
+  display: inline-flex;
+  flex-direction: row;
+}
+
+.btn-group .btn {
+  border-radius: 0;
+}
+
+.btn-group .btn:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.btn-group .btn:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.btn-group .btn + .btn {
+  margin-left: -2px;
+}
+
+.btn-group .btn:focus-visible {
+  z-index: 1;
+}

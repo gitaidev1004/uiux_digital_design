@@ -1,0 +1,267 @@
+/**
+ * nav.css
+ * 내비게이션 컴포넌트 (GNB + Mobile Header)
+ *
+ * Chapter 3, 섹션 3.5.2 Flexbox 실전 예시 참고
+ * Figma: NavBar [Auto Layout: Horizontal, Space-Between, Padding: 0 80px, Height: 64px]
+ *
+ * 사용법:
+ *   <header class="site-header">
+ *     <div class="gnb">
+ *       <a href="/" class="gnb__logo">...</a>
+ *       <nav class="gnb__nav"><ul class="gnb__menu">...</ul></nav>
+ *       <div class="gnb__actions">...</div>
+ *     </div>
+ *   </header>
+ */
+
+/* ─────────────────────────────────────────
+   .site-header — 페이지 헤더 컨테이너
+   ───────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  /* 스크롤 시 그림자 (JS로 클래스 추가: .site-header--scrolled) */
+  transition: box-shadow 0.2s ease-out;
+}
+
+.site-header--scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+/* ─────────────────────────────────────────
+   .gnb — Global Navigation Bar
+   Figma: NavBar [Horizontal, Space-Between, Padding: 0 80px, Height: 64px]
+   CSS: display: flex; justify-content: space-between;
+   ───────────────────────────────────────── */
+.gnb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);           /* 64px */
+  padding: 0 var(--page-margin-desktop);  /* 0 80px */
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────
+   .gnb__logo — 로고
+   Figma: Logo [Hug: 120×32px]
+   ───────────────────────────────────────── */
+.gnb__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);      /* 24px */
+  font-weight: var(--font-bold);
+  color: var(--color-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.gnb__logo img {
+  height: 32px;
+  width: auto;
+}
+
+/* ─────────────────────────────────────────
+   .gnb__menu — 메뉴 목록
+   Figma: Menu Items [Horizontal, Gap: 32px]
+   ───────────────────────────────────────── */
+.gnb__nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.gnb__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);   /* 32px */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gnb__menu-item a {
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--color-text);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-1);
+  position: relative;
+  transition: color 0.15s;
+}
+
+.gnb__menu-item a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width 0.2s ease-out;
+}
+
+.gnb__menu-item a:hover,
+.gnb__menu-item a[aria-current="page"] {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.gnb__menu-item a:hover::after,
+.gnb__menu-item a[aria-current="page"]::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────
+   .gnb__actions — 우측 액션 버튼
+   Figma: Actions [Horizontal, Gap: 12px]
+   ───────────────────────────────────────── */
+.gnb__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);   /* 12px */
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────
+   Mobile Header (≤768px)
+   Figma: MobileHeader [Horizontal, Space-Between, Padding: 0 16px, Height: 56px]
+   ───────────────────────────────────────── */
+.mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--mobile-header-height);     /* 56px */
+  padding: 0 var(--page-margin-mobile);   /* 0 16px */
+}
+
+.mobile-header__btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  /* 터치 영역 확보 */
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-header__logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────
+   Bottom Tab Bar (Mobile)
+   ───────────────────────────────────────── */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  z-index: var(--z-header);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottom-nav__list {
+  display: flex;
+  height: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bottom-nav__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: var(--text-xs);  /* 10px */
+  color: var(--color-text-muted);
+  text-decoration: none;
+  /* 터치 영역 확보 */
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.bottom-nav__item--active {
+  color: var(--color-accent);
+}
+
+.bottom-nav__item svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ─────────────────────────────────────────
+   Breadcrumb (브레드크럼)
+   ───────────────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  font-size: var(--text-base2);  /* 14px */
+  color: var(--color-text-muted);
+}
+
+.breadcrumb__item a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.breadcrumb__item a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.breadcrumb__sep {
+  color: var(--color-border);
+  user-select: none;
+}
+
+.breadcrumb__item--current {
+  color: var(--color-text);
+  font-weight: var(--font-medium);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────
+   Responsive — 768px 이하
+   ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .gnb {
+    display: none;
+  }
+
+  .mobile-header {
+    display: flex;
+  }
+
+  .bottom-nav {
+    display: block;
+  }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스크롤 애니메이션 데모 — Intersection Observer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="demo-header">
+    <h1>스크롤 애니메이션 데모</h1>
+    <p>아래로 스크롤하여 각 요소의 등장 애니메이션을 확인하세요.</p>
+  </header>
+
+  <!-- fade-in-up: 기본 위에서 아래로 등장 -->
+  <section class="demo-section">
+    <div class="container">
+      <h2 class="fade-in-up">1. 기본 등장 (fade-in-up)</h2>
+      <p class="fade-in-up fade-delay-1">스크롤하면 위에서 아래 방향으로 부드럽게 등장합니다.</p>
+      <div class="demo-cards">
+        <div class="demo-card fade-in-up">카드 1</div>
+        <div class="demo-card fade-in-up fade-delay-1">카드 2</div>
+        <div class="demo-card fade-in-up fade-delay-2">카드 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- fade-in-left: 왼쪽에서 등장 -->
+  <section class="demo-section demo-section--alt">
+    <div class="container">
+      <h2 class="fade-in-up">2. 좌우 등장 (fade-in-left / right)</h2>
+      <div class="demo-two-col">
+        <div class="fade-in-left">
+          <h3>좌측 콘텐츠</h3>
+          <p>왼쪽에서 슬라이드 인합니다.</p>
+        </div>
+        <div class="fade-in-right">
+          <h3>우측 콘텐츠</h3>
+          <p>오른쪽에서 슬라이드 인합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- scale-in: 확대되며 등장 -->
+  <section class="demo-section">
+    <div class="container">
+      <h2 class="fade-in-up">3. 확대 등장 (scale-in)</h2>
+      <div class="demo-cards">
+        <div class="demo-card scale-in">확대 1</div>
+        <div class="demo-card scale-in fade-delay-1">확대 2</div>
+        <div class="demo-card scale-in fade-delay-2">확대 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 카운터 애니메이션 -->
+  <section class="demo-section demo-section--dark">
+    <div class="container text-center">
+      <h2 class="fade-in-up light">4. 숫자 카운터 애니메이션</h2>
+      <div class="counter-grid">
+        <div class="counter-item fade-in-up">
+          <span class="counter" data-target="1247">0</span>
+          <span>사용 기관</span>
+        </div>
+        <div class="counter-item fade-in-up fade-delay-1">
+          <span class="counter" data-target="94">0</span><span>%</span>
+          <span>오류 감소율</span>
+        </div>
+        <div class="counter-item fade-in-up fade-delay-2">
+          <span class="counter" data-target="10">0</span><span>분</span>
+          <span>평균 진단 시간</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 스태거 그리드 -->
+  <section class="demo-section">
+    <div class="container">
+      <h2 class="fade-in-up">5. 스태거 그리드 (순차 등장)</h2>
+      <div class="stagger-grid">
+        <div class="stagger-item">Item 01</div>
+        <div class="stagger-item">Item 02</div>
+        <div class="stagger-item">Item 03</div>
+        <div class="stagger-item">Item 04</div>
+        <div class="stagger-item">Item 05</div>
+        <div class="stagger-item">Item 06</div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 80px 24px; text-align: center; color: #718096; font-size: 14px;">
+    <p>스크롤 끝 — <a href="#" style="color: #003087;">맨 위로 올라가기</a></p>
+    <p style="margin-top: 8px;">교재 Chapter 8-4-4 Intersection Observer API 실습</p>
+  </footer>
+
+  <script src="animation.js"></script>
+</body>
+</html>

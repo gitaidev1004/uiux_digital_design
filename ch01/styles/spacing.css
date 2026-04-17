@@ -1,0 +1,166 @@
+/**
+ * spacing.css
+ * 8pt Grid 시스템 — 간격(Spacing) 정의
+ *
+ * 교재 Chapter 1, 섹션 1.3.4 참고
+ * 모든 여백, 패딩, 컴포넌트 크기를 8의 배수로 설정합니다.
+ *
+ * 사용 예시:
+ *   padding: var(--spacing-md);   → 16px
+ *   gap: var(--spacing-lg);       → 24px
+ */
+
+/* ───────────────────────────────────────────────
+   CSS 커스텀 프로퍼티 (변수) 정의
+   ─────────────────────────────────────────────── */
+:root {
+  /* 4px 단위 (보조 간격 - 아이콘 내부 여백, 뱃지 패딩) */
+  --spacing-xs:  4px;
+
+  /* 8px 단위 (기본 단위 - 아이템 간 기본 간격) */
+  --spacing-sm:  8px;
+
+  /* 16px (컴포넌트 내부 패딩) */
+  --spacing-md:  16px;
+
+  /* 24px (섹션 내 요소 간격) */
+  --spacing-lg:  24px;
+
+  /* 32px (카드 외부 여백) */
+  --spacing-xl:  32px;
+
+  /* 48px (섹션 상단/하단 패딩) */
+  --spacing-2xl: 48px;
+
+  /* 64px (히어로 섹션, 대형 여백) */
+  --spacing-3xl: 64px;
+
+  /* 80px (페이지 좌우 여백 - Desktop) */
+  --spacing-page-margin-desktop: 80px;
+
+  /* 16px (페이지 좌우 여백 - Mobile) */
+  --spacing-page-margin-mobile:  16px;
+}
+
+
+/* ───────────────────────────────────────────────
+   유틸리티 클래스 — Padding
+   (Tailwind CSS 클래스와 동일한 값 매핑)
+   ─────────────────────────────────────────────── */
+
+/* p-1 = 4px */
+.p-1  { padding: var(--spacing-xs); }
+.pt-1 { padding-top: var(--spacing-xs); }
+.pb-1 { padding-bottom: var(--spacing-xs); }
+.pl-1 { padding-left: var(--spacing-xs); }
+.pr-1 { padding-right: var(--spacing-xs); }
+.px-1 { padding-left: var(--spacing-xs);  padding-right: var(--spacing-xs); }
+.py-1 { padding-top: var(--spacing-xs);   padding-bottom: var(--spacing-xs); }
+
+/* p-2 = 8px */
+.p-2  { padding: var(--spacing-sm); }
+.pt-2 { padding-top: var(--spacing-sm); }
+.pb-2 { padding-bottom: var(--spacing-sm); }
+.pl-2 { padding-left: var(--spacing-sm); }
+.pr-2 { padding-right: var(--spacing-sm); }
+.px-2 { padding-left: var(--spacing-sm);  padding-right: var(--spacing-sm); }
+.py-2 { padding-top: var(--spacing-sm);   padding-bottom: var(--spacing-sm); }
+
+/* p-4 = 16px */
+.p-4  { padding: var(--spacing-md); }
+.pt-4 { padding-top: var(--spacing-md); }
+.pb-4 { padding-bottom: var(--spacing-md); }
+.pl-4 { padding-left: var(--spacing-md); }
+.pr-4 { padding-right: var(--spacing-md); }
+.px-4 { padding-left: var(--spacing-md);  padding-right: var(--spacing-md); }
+.py-4 { padding-top: var(--spacing-md);   padding-bottom: var(--spacing-md); }
+
+/* p-6 = 24px */
+.p-6  { padding: var(--spacing-lg); }
+.px-6 { padding-left: var(--spacing-lg);  padding-right: var(--spacing-lg); }
+.py-6 { padding-top: var(--spacing-lg);   padding-bottom: var(--spacing-lg); }
+
+/* p-8 = 32px */
+.p-8  { padding: var(--spacing-xl); }
+.px-8 { padding-left: var(--spacing-xl);  padding-right: var(--spacing-xl); }
+.py-8 { padding-top: var(--spacing-xl);   padding-bottom: var(--spacing-xl); }
+
+/* p-12 = 48px */
+.p-12  { padding: var(--spacing-2xl); }
+.py-12 { padding-top: var(--spacing-2xl); padding-bottom: var(--spacing-2xl); }
+
+/* p-16 = 64px */
+.p-16  { padding: var(--spacing-3xl); }
+.py-16 { padding-top: var(--spacing-3xl); padding-bottom: var(--spacing-3xl); }
+
+
+/* ───────────────────────────────────────────────
+   유틸리티 클래스 — Margin
+   ─────────────────────────────────────────────── */
+
+/* m-2 = 8px */
+.m-2  { margin: var(--spacing-sm); }
+.mt-2 { margin-top: var(--spacing-sm); }
+.mb-2 { margin-bottom: var(--spacing-sm); }
+.mx-2 { margin-left: var(--spacing-sm); margin-right: var(--spacing-sm); }
+.my-2 { margin-top: var(--spacing-sm);  margin-bottom: var(--spacing-sm); }
+
+/* m-4 = 16px */
+.m-4  { margin: var(--spacing-md); }
+.mt-4 { margin-top: var(--spacing-md); }
+.mb-4 { margin-bottom: var(--spacing-md); }
+.mx-4 { margin-left: var(--spacing-md); margin-right: var(--spacing-md); }
+.my-4 { margin-top: var(--spacing-md);  margin-bottom: var(--spacing-md); }
+
+/* m-6 = 24px */
+.m-6  { margin: var(--spacing-lg); }
+.mt-6 { margin-top: var(--spacing-lg); }
+.mb-6 { margin-bottom: var(--spacing-lg); }
+.my-6 { margin-top: var(--spacing-lg);  margin-bottom: var(--spacing-lg); }
+
+/* m-8 = 32px */
+.m-8  { margin: var(--spacing-xl); }
+.mt-8 { margin-top: var(--spacing-xl); }
+.mb-8 { margin-bottom: var(--spacing-xl); }
+.my-8 { margin-top: var(--spacing-xl);  margin-bottom: var(--spacing-xl); }
+
+
+/* ───────────────────────────────────────────────
+   유틸리티 클래스 — Gap (Flexbox / Grid)
+   ─────────────────────────────────────────────── */
+
+.gap-1 { gap: var(--spacing-xs); }   /*  4px */
+.gap-2 { gap: var(--spacing-sm); }   /*  8px */
+.gap-4 { gap: var(--spacing-md); }   /* 16px */
+.gap-6 { gap: var(--spacing-lg); }   /* 24px */
+.gap-8 { gap: var(--spacing-xl); }   /* 32px */
+
+
+/* ───────────────────────────────────────────────
+   터치 영역 최소 크기 (Apple HIG 권장: 44×44px)
+   ─────────────────────────────────────────────── */
+.touch-target {
+  min-width:  44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ───────────────────────────────────────────────
+   참고: Tailwind CSS 클래스 대응표
+   ─────────────────────────────────────────────── */
+/*
+  Tailwind    px값    CSS 변수
+  p-1         4px     --spacing-xs
+  p-2         8px     --spacing-sm
+  p-4        16px     --spacing-md
+  p-6        24px     --spacing-lg
+  p-8        32px     --spacing-xl
+  p-12       48px     --spacing-2xl
+  p-16       64px     --spacing-3xl
+  gap-2       8px     --spacing-sm
+  gap-4      16px     --spacing-md
+  gap-6      24px     --spacing-lg
+*/

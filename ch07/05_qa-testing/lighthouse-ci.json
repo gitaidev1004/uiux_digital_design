@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/GoogleChrome/lighthouse-ci/main/packages/utils/src/schemas/rc-file.json",
+
+  "ci": {
+    "collect": {
+      "numberOfRuns": 3,
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/services",
+        "http://localhost:3000/apply"
+      ],
+      "startServerCommand": "npm run start",
+      "startServerReadyPattern": "Local:",
+      "startServerReadyTimeout": 30000,
+      "settings": {
+        "preset": "desktop",
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1920,
+          "height": 1080,
+          "deviceScaleFactor": 1
+        }
+      }
+    },
+
+    "assert": {
+      "preset": "lighthouse:recommended",
+      "assertions": {
+
+        "categories:performance": {
+          "minScore": 0.8,
+          "aggregationMethod": "median-run"
+        },
+        "categories:accessibility": {
+          "minScore": 0.9,
+          "aggregationMethod": "median-run"
+        },
+        "categories:best-practices": {
+          "minScore": 0.9,
+          "aggregationMethod": "median-run"
+        },
+        "categories:seo": {
+          "minScore": 0.9,
+          "aggregationMethod": "median-run"
+        },
+
+        "first-contentful-paint":     ["warn",  { "maxNumericValue": 1800 }],
+        "largest-contentful-paint":   ["error", { "maxNumericValue": 2500 }],
+        "total-blocking-time":        ["warn",  { "maxNumericValue": 300  }],
+        "cumulative-layout-shift":    ["error", { "maxNumericValue": 0.1  }],
+        "interactive":                ["warn",  { "maxNumericValue": 3800 }],
+        "speed-index":                ["warn",  { "maxNumericValue": 3400 }],
+
+        "image-alt":                  ["error", { "minScore": 1 }],
+        "button-name":                ["error", { "minScore": 1 }],
+        "color-contrast":             ["error", { "minScore": 1 }],
+        "document-title":             ["error", { "minScore": 1 }],
+        "html-has-lang":              ["error", { "minScore": 1 }],
+        "link-name":                  ["warn",  { "minScore": 1 }],
+        "meta-description":           ["warn",  { "minScore": 1 }],
+
+        "uses-webp-images":           ["warn",  { "minScore": 0 }],
+        "uses-optimized-images":      ["warn",  { "minScore": 0 }],
+        "uses-text-compression":      ["warn",  { "minScore": 0 }],
+        "render-blocking-resources":  ["warn",  { "minScore": 0 }],
+        "unused-css-rules":           ["warn",  { "minScore": 0 }],
+        "unused-javascript":          ["warn",  { "minScore": 0 }]
+      }
+    },
+
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

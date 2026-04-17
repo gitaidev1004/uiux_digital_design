@@ -1,0 +1,191 @@
+/**
+ * card.css
+ * 카드 컴포넌트
+ *
+ * Chapter 3, 섹션 3.3.2 Auto Layout 카드 구조 참고
+ * Figma: Card/Product/Default, Card/Product/Hover 대응
+ *
+ * 사용법:
+ *   <article class="card">
+ *     <div class="card__image"><img src="..." alt="..."></div>
+ *     <div class="card__body">
+ *       <span class="card__tag">주민등록</span>
+ *       <h3 class="card__title">등본 발급</h3>
+ *       <p class="card__desc">...</p>
+ *     </div>
+ *     <div class="card__footer">
+ *       <span class="card__meta">즉시 처리</span>
+ *       <a href="#" class="btn btn--primary btn--sm">신청하기</a>
+ *     </div>
+ *   </article>
+ */
+
+/* ─────────────────────────────────────────
+   .card — 카드 기본 (Base)
+   Figma: Card Frame [Auto Layout: Vertical, Gap: 12px, Padding: 16px]
+   ───────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);             /* 12px — 섹션 간격 */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition:
+    box-shadow  0.2s ease-out,
+    transform   0.2s ease-out,
+    border-color 0.2s ease-out;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+}
+
+/* ─────────────────────────────────────────
+   .card__image — 이미지 영역
+   Figma: Image Area [Fixed: 100% width × 160px height]
+   ───────────────────────────────────────── */
+.card__image {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  background-color: var(--color-bg);  /* 이미지 로딩 전 배경 */
+  flex-shrink: 0;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease-out;
+}
+
+.card:hover .card__image img {
+  transform: scale(1.03);
+}
+
+/* ─────────────────────────────────────────
+   .card__body — 콘텐츠 영역
+   Figma: Content Area [Auto Layout: Vertical, Gap: 8px, Padding: 0 16px]
+   ───────────────────────────────────────── */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);   /* 8px */
+  padding: 0 var(--space-4);
+  flex: 1;               /* 남은 공간 채우기 → footer를 하단으로 밀기 */
+}
+
+/* ─────────────────────────────────────────
+   .card__tag — 카테고리 태그
+   Figma: Tag [Hug Contents, Height: 24px]
+   ───────────────────────────────────────── */
+.card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  background-color: #EBF5FB;
+  color: var(--color-accent);
+  font-size: var(--text-sm);    /* 12px */
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+/* ─────────────────────────────────────────
+   .card__title — 카드 제목
+   Figma: Title [Fill Container, Font: 18px Bold]
+   ───────────────────────────────────────── */
+.card__title {
+  font-size: 18px;
+  font-weight: var(--font-bold);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  /* 2줄 말줄임 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   .card__desc — 카드 설명
+   Figma: Description [Fill Container, Font: 14px Regular, Line: 2]
+   ───────────────────────────────────────── */
+.card__desc {
+  font-size: var(--text-base2);  /* 14px */
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+  /* 3줄 말줄임 */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   .card__footer — 카드 하단
+   Figma: Footer Area [Auto Layout: Horizontal, Space Between]
+   ───────────────────────────────────────── */
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.card__meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ─────────────────────────────────────────
+   BEM Modifier — 민원 서비스 카드 (아이콘형)
+   .card--service
+   ───────────────────────────────────────── */
+.card--service {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 100px;
+}
+
+.card--service:hover {
+  background-color: #EBF5FB;
+}
+
+.card--service .card__icon {
+  width: 40px;
+  height: 40px;
+  color: var(--color-accent);
+}
+
+.card--service .card__label {
+  font-size: var(--text-base2);  /* 14px */
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+/* ─────────────────────────────────────────
+   BEM Modifier — 주요 카드 (2컬럼 차지)
+   .card--featured
+   ───────────────────────────────────────── */
+.card--featured {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .card--featured {
+    grid-column: span 1;
+  }
+}

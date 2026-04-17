@@ -1,0 +1,164 @@
+/**
+ * tokens.css
+ * 디자인 시스템 토큰 (Design System Tokens)
+ *
+ * Chapter 3, 섹션 3.5.4 참고
+ * Figma Color Variables → CSS Custom Properties 변환
+ *
+ * 사용법:
+ *   color: var(--color-text);
+ *   padding: var(--space-4);
+ *   font-size: var(--text-base);
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────
+     Color Tokens (색상 토큰)
+     Figma: Collection "Semantic"
+     ───────────────────────────────────────── */
+
+  /* Brand Colors */
+  --color-primary:      #1A3A5C;   /* 주요 브랜드 컬러 (진한 네이비) */
+  --color-accent:       #2E86C1;   /* 강조 컬러 (파란색) */
+  --color-accent2:      #1ABC9C;   /* 보조 강조 (민트) */
+
+  /* Background / Surface */
+  --color-bg:           #F9FAFB;   /* 페이지 배경 */
+  --color-surface:      #FFFFFF;   /* 카드, 패널 배경 */
+
+  /* Border */
+  --color-border:       #E5E7EB;   /* 기본 테두리 */
+  --color-border-focus: #2E86C1;   /* 포커스 테두리 */
+
+  /* Text */
+  --color-text:         #111827;   /* 기본 본문 텍스트 */
+  --color-text-muted:   #6B7280;   /* 보조/비활성 텍스트 */
+  --color-text-inverse: #FFFFFF;   /* 어두운 배경 위 텍스트 */
+
+  /* Status Colors */
+  --color-success:      #10B981;   /* 성공 (초록) */
+  --color-warning:      #F59E0B;   /* 경고 (노랑) */
+  --color-error:        #EF4444;   /* 오류 (빨강) */
+  --color-info:         #3B82F6;   /* 정보 (파랑) */
+
+
+  /* ─────────────────────────────────────────
+     Spacing Tokens (간격 토큰) — 8pt Grid
+     Figma: Collection "Spacing"
+     ───────────────────────────────────────── */
+
+  --space-1:   4px;   /* 아이콘 내부, 뱃지 padding */
+  --space-2:   8px;   /* 인접 요소 간 기본 간격 */
+  --space-3:  12px;   /* 작은 컴포넌트 내 padding */
+  --space-4:  16px;   /* 컴포넌트 내부 standard padding */
+  --space-5:  20px;   /* 카드 내부, 폼 필드 간격 */
+  --space-6:  24px;   /* 섹션 내 그룹 간격 */
+  --space-8:  32px;   /* 카드 외부 margin */
+  --space-10: 40px;   /* 중간 섹션 상하 패딩 */
+  --space-12: 48px;   /* 섹션 구분 여백 */
+  --space-16: 64px;   /* 히어로 섹션, 대형 여백 */
+  --space-20: 80px;   /* Desktop 페이지 좌우 여백 */
+
+
+  /* ─────────────────────────────────────────
+     Typography Tokens (타이포그래피 토큰)
+     Modular Scale: Base 16px × 1.25 비율
+     ───────────────────────────────────────── */
+
+  --font-base:   'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+
+  /* Font Size */
+  --text-xs:    10px;   /* caption, label (최소) */
+  --text-sm:    12px;   /* helper text, badge */
+  --text-base2: 14px;   /* body small */
+  --text-base:  16px;   /* body default — 브라우저 기본값 */
+  --text-lg:    20px;   /* body large, H4 */
+  --text-xl:    24px;   /* H3 */
+  --text-2xl:   30px;   /* H2 */
+  --text-3xl:   36px;   /* H1 */
+  --text-4xl:   48px;   /* Display / Hero Title */
+  --text-5xl:   60px;   /* Large Display */
+
+  /* Font Weight */
+  --font-light:    300;
+  --font-regular:  400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  /* Line Height */
+  --leading-tight:  1.2;   /* 제목 (H1~H3) */
+  --leading-snug:   1.35;  /* 소제목 (H4~H6) */
+  --leading-normal: 1.5;   /* 버튼 텍스트 */
+  --leading-relaxed:1.6;   /* 본문 (Body) */
+  --leading-loose:  1.8;   /* 긴 본문 */
+
+  /* Letter Spacing */
+  --tracking-tight:  -0.02em;  /* 큰 제목 */
+  --tracking-normal:  0em;
+  --tracking-wide:    0.02em;  /* 캡션, 레이블 */
+  --tracking-wider:   0.05em;  /* 버튼 텍스트 */
+
+
+  /* ─────────────────────────────────────────
+     Border Radius Tokens
+     ───────────────────────────────────────── */
+
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-full: 9999px;   /* 완전한 원형 pill */
+
+
+  /* ─────────────────────────────────────────
+     Shadow Tokens
+     ───────────────────────────────────────── */
+
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md:  0 4px 6px rgba(0, 0, 0, 0.07);
+  --shadow-lg:  0 10px 15px rgba(0, 0, 0, 0.10);
+  --shadow-xl:  0 20px 25px rgba(0, 0, 0, 0.10);
+
+
+  /* ─────────────────────────────────────────
+     Layout Tokens
+     ───────────────────────────────────────── */
+
+  --container-max:     1200px;   /* 최대 컨텐츠 폭 */
+  --page-margin-desktop: 80px;   /* Desktop 좌우 여백 */
+  --page-margin-tablet:  32px;   /* Tablet 좌우 여백 */
+  --page-margin-mobile:  16px;   /* Mobile 좌우 여백 */
+
+  --header-height:  64px;
+  --mobile-header-height: 56px;
+  --bottom-nav-height: 56px;
+
+
+  /* ─────────────────────────────────────────
+     Z-index Tokens
+     ───────────────────────────────────────── */
+
+  --z-base:    0;
+  --z-dropdown: 100;
+  --z-sticky:  200;
+  --z-header:  300;
+  --z-modal:   400;
+  --z-toast:   500;
+}
+
+
+/* ─────────────────────────────────────────
+   Dark Mode (다크 모드)
+   @media (prefers-color-scheme: dark)
+   ───────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:       #111827;
+    --color-surface:  #1F2937;
+    --color-border:   #374151;
+    --color-text:     #F9FAFB;
+    --color-text-muted: #9CA3AF;
+  }
+}
